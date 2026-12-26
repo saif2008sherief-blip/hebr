@@ -108,6 +108,39 @@ html,body{overflow-x:clip}
 #shapes canvas{position:static;display:block;width:100%;height:auto}
 #view{height:min(75vh,640px);touch-action:none;cursor:crosshair}
 #view canvas{position:static;display:block;pointer-events:auto}
+.sadu{height:3px;max-width:900px;margin:10px auto;opacity:1;border-radius:9px;background:linear-gradient(90deg,transparent,#ff3d5a 25%,#fff 50%,#ff3d5a 75%,transparent);box-shadow:0 0 8px #ff3d5a,0 0 22px #ff3d5a,0 0 50px #d13440aa;position:relative;animation:neon 3s ease-in-out infinite}
+.sadu::after{content:'';position:absolute;left:50%;top:50%;width:14px;height:14px;transform:translate(-50%,-50%) rotate(45deg);border:2px solid #fff;background:#24191d;box-shadow:0 0 10px #ff3d5a,0 0 24px #ff3d5a}
+@keyframes neon{50%{filter:brightness(.65)}}
+#try input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;padding:0;border:0;border-radius:9px;background:linear-gradient(90deg,#ff3d5a var(--p,30%),#ffffff1f var(--p,30%));direction:ltr;margin:10px 0 16px;cursor:pointer}
+#try input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:6px solid #ff3d5a;box-shadow:0 0 14px #ff3d5a}
+#try input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:6px solid #ff3d5a;box-shadow:0 0 14px #ff3d5a}
+.try>.flat:last-child{border:1.5px solid #ff3d5a;box-shadow:0 0 18px #ff3d5a66,inset 0 0 40px #ff3d5a22;background:radial-gradient(ellipse 45% 7% at 50% 89%,#ff3d5acc,#ff3d5a22 60%,transparent 72%),radial-gradient(circle at 50% 38%,#5a3540,#1d1317 75%);border-radius:26px}
+#msg{text-align:center}
+#a .card{border:1.5px solid #ff3d5a66;border-radius:160px 160px 24px 24px;padding:24px;transition:.35s}
+#a .card:hover{transform:translateY(-8px);border-color:#ff3d5a;box-shadow:0 0 26px #ff3d5a66}
+.ava{width:130px;height:130px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;font:700 64px 'Aref Ruqaa',serif;background:radial-gradient(circle,#4a121b,#1d1317);border:3px solid #ff3d5a;box-shadow:0 0 22px #ff3d5a88}
+#ap{width:min(94vw,760px);max-height:90vh;text-align:center;border-radius:28px;box-shadow:0 0 40px #ff3d5a55}
+#ap .works{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
+#ap .tile{aspect-ratio:1;filter:none;cursor:default}
+@media(max-width:700px){
+html{scroll-padding-top:120px}
+nav{border-radius:24px;padding:6px 12px}
+.links{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;gap:6px}
+.links a{flex:none;padding:4px 12px;font-size:14px;background:#ffffff12}
+section{padding:6vh 18px}
+h2{margin-bottom:14px;text-align:center}
+.grid{gap:10px}
+#g{grid-template-columns:1fr 1fr}
+#g .tile{aspect-ratio:3/4;filter:none;font-size:13px;padding:10px}
+.filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.filters .btn{flex:none}
+#shapes{grid-template-columns:repeat(4,1fr);gap:6px}#shapes button{padding:3px;border-radius:10px}
+#view{height:55vh}
+.float:nth-of-type(n+5){display:none}
+.card,.flat,details{backdrop-filter:none;-webkit-backdrop-filter:none}
+.wa{padding:8px 18px;font-size:14px}
+input,select,textarea{font-size:16px}
+form .btn{width:100%;padding:14px}
+}
 </style></head><body>
 <div id="intro" onclick="this.remove();t0=performance.now()"><div class="mark">حِبر</div><i></i><p>فنّك على جلدك</p></div>
 <canvas id="c" aria-hidden="true"></canvas>
@@ -238,7 +271,8 @@ const meshes=[],tats=[],draw=()=>R.render(S,C);O.addEventListener('change',draw)
 function size(){const w=V.clientWidth,h=V.clientHeight;R.setSize(w,h);C.aspect=w/h;C.updateProjectionMatrix();draw()}
 addEventListener('resize',size);size();
 self.createImageBitmap=undefined;
-new THREE.GLTFLoader().load('person.glb',g=>{S.add(g.scene);g.scene.updateMatrixWorld(true);g.scene.traverse(o=>{if(o.isMesh){o.frustumCulled=false;meshes.push(o)}});say('اضغط على الدراع أو الإيد أو الرقبة.');[0,300,1500].forEach(t=>setTimeout(draw,t))},undefined,()=>say('تعذر تحميل المجسم.'));
+const load=()=>new THREE.GLTFLoader().load('person.glb',g=>{S.add(g.scene);g.scene.updateMatrixWorld(true);g.scene.traverse(o=>{if(o.isMesh){o.frustumCulled=false;meshes.push(o)}});say('اضغط على الدراع أو الإيد أو الرقبة.');[0,300,1500].forEach(t=>setTimeout(draw,t))},undefined,()=>say('تعذر تحميل المجسم.'));
+if(window.IntersectionObserver){const io=new IntersectionObserver(en=>{if(en.some(x=>x.isIntersecting)){io.disconnect();load()}},{rootMargin:'500px'});io.observe(V)}else load();
 let down;
 R.domElement.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
 R.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;
@@ -253,6 +287,18 @@ document.getElementById('undo').onclick=()=>{const m=tats.pop();if(m){S.remove(m
 document.getElementById('clr').onclick=()=>{while(tats.length)S.remove(tats.pop());draw()};
 document.getElementById('bk').onclick=()=>{if(tats.length)F['الفكرة'].value='تصميم من تجربة المجسم: '+[...new Set(tats.map(m=>m.userData.n))].join('، ');location.hash='book'};
 window.tryShot=draw;
+})();
+</script>
+<script>
+document.querySelectorAll('#try input[type=range]').forEach(r=>{const f=()=>r.style.setProperty('--p',(r.value-r.min)/(r.max-r.min)*100+'%');r.addEventListener('input',f);f()});
+</script>
+<dialog id="ap" aria-label="صفحة الفنان"></dialog>
+<script>
+(()=>{const A=[['سلمان','خطّي','يحب الخطوط الرفيعة والتفاصيل الهادية المستوحاة من السدو.',0],['نورة','واقعي','متخصصة في التفاصيل الدقيقة والظلال.',1],['فيصل','أسود ورمادي','يشتغل على التصاميم الكبيرة وتغطية التاتو القديم.',3]];
+const box=document.getElementById('a'),d=document.getElementById('ap');
+box.innerHTML=A.map((a,i)=>`<div class="card"><div class="ava">${a[0][0]}</div><h3>${a[0]}</h3><p>${a[1]}</p><button type="button" class="btn ghost" data-p="${i}">صفحة الفنان</button></div>`).join('');
+box.addEventListener('click',e=>{const a=A[e.target.dataset.p];if(!a)return;d.innerHTML=`<div class="ava">${a[0][0]}</div><h2>${a[0]}</h2><p>التخصص: ${a[1]}<br>${a[2]}<br><small>ملف تجريبي للعرض</small></p><div class="works">${[0,1,2].map(n=>`<div class="tile">${svg(a[3]+n)}</div>`).join('')}</div><a class="btn" href="#book" data-a="${a[0]}">احجز معه</a> <button type="button" class="btn ghost">رجوع</button>`;d.showModal()});
+d.addEventListener('click',e=>{if(e.target.closest('a,button'))d.close()});
 })();
 </script>
 </body></html>
